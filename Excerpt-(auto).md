@@ -1,3 +1,5 @@
+## Auto Excerpt method
+
 In order to make excerpt look more sexy, I've made some changes to Ghost excerpt helper, so it picks up first `<p>` tag, and all other content is stripped. All you have to do is to go to Ghost installation folder, then open `core/server/data/meta/excerpt.js` and replace it's contents with content below.
 
 ```
@@ -21,6 +23,12 @@ function getExcerpt(html, truncateOptions) {
 
 module.exports = getExcerpt;
 
+```
+
+This way you must go to `themes/attila/partials/loop.hbs`, and replace `{{content}}` with string:
+
+```
+<p>{{excerpt}} <a class="read-more" href="{{url}}" title="{{title}}">&raquo;</a></p>
 ```
 
 Any refactoring appreciated.
